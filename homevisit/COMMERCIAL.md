@@ -2,6 +2,12 @@
 
 Status: draft for discussion. Every figure marked **[assumption]** is illustrative and must be replaced with real quotes and contracts before anyone relies on it. Nothing here is legal, tax or regulatory advice.
 
+## Decisions taken (1 December 2026)
+- **Structure:** a company we run, not a service sold to a PCN or an open pilot.
+- **Pilot funding:** self-funded.
+- **Fee model:** percentage of visit, **capped per visit** (prototype: 12%, cap £25). See section 3.
+- **Tiers:** two separate dimensions, response and service level. See section 3a.
+
 ## 1. The proposition in one line
 A PCN-commissioned visiting service: practices post clinician-triaged home visits, nearby on-duty GPs accept them first-come, the PCN sets the rate card, and the platform takes a fixed fee per completed visit.
 
@@ -23,7 +29,32 @@ The commercial question that decides everything is **who ultimately funds the pr
 | **C. Subscription per PCN** | £[x] per month for the service | Predictable revenue early | Hard to justify before proven |
 | **D. Hybrid** | Small monthly platform fee plus fixed fee per visit | Covers fixed costs, aligns with usage | More to explain |
 
-**Recommendation:** start with **B** inside a one-PCN pilot, move to **D** once volumes are known. Avoid a percentage that grows when a visit is urgent or at night: it invites the "profiting from sick people" criticism you do not need.
+**Decision: model A, with guard-rails.** A percentage is familiar, rewards the platform for filling harder (urgent, distant) visits and needs no upfront negotiation. Its weakness is that the fee rises when a visit is urgent or at night, which invites the "profiting from sick people" criticism. Guard-rails in the prototype:
+- A **cap per visit** (prototype £25), so the fee never balloons on a night or long-distance visit.
+- The percentage is taken from the **GP side** and shown to the GP before they accept. The practice pays the rate card.
+- Publish the percentage and the cap in the PCN contract.
+- Review it after the pilot. If PCNs push back, model D is the fallback.
+
+**3a. Tiers of response (the Uber-style choice, adapted for clinical care)**
+
+Uber's tiers are a consumer choice. Here two separate things must not be mixed:
+
+| Dimension | Options | Who decides | Why |
+|---|---|---|---|
+| **Response tier** | Routine (within 24h), Same day (within 6h), Urgent (within 2h) | The **triaging clinician**, by clinical need | It must never be a paid upgrade. Buying a faster response would make care depend on who can pay. |
+| **Service level** | ANP visit, GP visit, Extended GP visit (longer slot for complex or palliative patients) | The **practice**, a genuine choice | Skill mix and visit length really do cost different amounts. |
+
+The six-hour same-day window and the 24-hour routine window are placeholders for the PCN to set.
+
+Illustrative rate card, 4.2 km, weekday daytime **[assumption]**, practice pays and the platform's 12% (capped at £25) comes out of the GP side:
+
+| Response \ Service | ANP | GP | Extended GP |
+|---|---|---|---|
+| Routine | £60 (fee £7) | £75 (fee £9) | £110 (fee £13) |
+| Same day | £75 (fee £9) | £95 (fee £11) | £140 (fee £17) |
+| Urgent | £100 (fee £12) | £125 (fee £15) | £180 (fee £22) |
+
+Rules that go with it: an ANP only sees ANP visits; a GP sees every visit. Evenings and weekends carry an uplift the PCN sets. A "preferred GP" (continuity) option is an obvious later addition.
 
 ## 4. Unit economics (illustrative)
 From the rate card in the deck: a same-day visit is £95 to the practice and £84 to the GP, leaving **£11** for the platform. **[assumption]**
@@ -105,8 +136,9 @@ Software alone is easy to copy. What is hard to copy: GP supply density in a loc
 | Weeks 4 to 8 | Record-access route agreed in principle. Governance and indemnity questions answered. Rate card drafted. |
 | Weeks 8 to 12 | Shadow pilot agreement signed. Production build scoped and costed from real requirements. |
 
-## 12. Decisions needed from you
-1. Is this a **company you would run**, a **service you would sell** to a PCN, or an **open pilot** a PCN runs itself?
-2. Who is the first PCN you would approach?
-3. Funding stance: are you prepared to fund the pilot yourself, or does it need a grant or an NHS innovation route?
-4. Fee model: A, B or D?
+## 12. Still to decide
+1. Who is the first PCN you would approach?
+2. Size of the self-funded pilot budget and the point at which you would stop. Set the stop point now, before spending.
+3. Fee cap: £25 is a placeholder. Is a lower cap, or a sliding percentage, better for GP supply?
+4. Company structure: legal entity, shareholders and who holds clinical governance (a clinical director, a named Clinical Safety Officer).
+5. GP incentives: any founding-GP offer, such as a reduced fee in the first six months, to build supply.

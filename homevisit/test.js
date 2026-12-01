@@ -1,6 +1,6 @@
 // End-to-end smoke test: `node test.js`
 const assert = require('assert');
-const { server, suggestPrice } = require('./server');
+const { server, suggestPrice, platformFee, CFG } = require('./server');
 
 (async () => {
   await new Promise(r => server.listen(0, r));
@@ -32,6 +32,21 @@ const { server, suggestPrice } = require('./server');
   assert.deepStrictEqual([x.s, y.s].sort(), [200, 409]);
   const lose = await post(`/api/requests/${r.j.id}/accept`, { gpId: far });
   assert.equal(lose.s, 409);
+
+  // service levels: ANP < GP < extended slot, same urgency
+  const sv = s => suggestPrice({ distanceKm: 4, urgency: 'same_day', service: s, now: noon, onlineGps: 3, openRequests: 1 }).price;
+  assert(sv('anp') < sv('gp') && sv('gp') < sv('extended'), 'service tiers ordered');
+
+  // percentage fee is capped per visit
+  assert.equal(platformFee(100), 12);
+  assert.equal(platformFee(1000), CFG.platformFeeCap);
+
+  // an ANP is not offered, and cannot accept, a GP-level visit
+  const anp = (await post('/api/gp/login', { name: 'ANP', grade: 'anp', lat: 51.58, lon: -0.335 })).j.id;
+  const r2 = await post('/api/requests', { location: { lat: 51.5927, lon: -0.3811 }, urgency: 'routine', complaint: 'leg ulcer dressing', service: 'gp' });
+  assert.equal((await post(`/api/requests/${r2.j.id}/accept`, { gpId: anp })).s, 403);
+  const r3 = await post('/api/requests', { location: { lat: 51.5927, lon: -0.3811 }, urgency: 'routine', complaint: 'leg ulcer dressing', service: 'anp' });
+  assert.equal((await post(`/api/requests/${r3.j.id}/accept`, { gpId: anp })).s, 200);
 
   console.log('all checks passed; winner paid', (x.s === 200 ? x : y).j.gpFee, 'GBP net');
   server.close(); process.exit(0);
